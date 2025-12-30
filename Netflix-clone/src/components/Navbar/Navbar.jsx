@@ -6,6 +6,7 @@ import profile_img from '../../assets/Netflix/profile_img.png'
 import caret_icon from '../../assets/Netflix/caret_icon.svg'
 import './Navbar.css'
 import { useState } from 'react'
+import { logout } from '../../Firebase'
 export default function Navbar() {
   const[drop,Setdrop]=useState(false)
   return (
@@ -28,15 +29,17 @@ export default function Navbar() {
        <div className='Navbar-Profile flex px-2 relative' onClick={()=>Setdrop(prev=>!prev)}>
           <img src={profile_img} alt="" className='profile  '/>
           <img src={caret_icon} alt className='w-4 h-4 mt-4 '/>
-          { drop && 
-          <div className="absolute right-0 top-10 mt-2 w-48 h-[30] bg-[#141414] text-white rounded-md shadow-lg py-2  z-50">
-       <p className="px-4 py-2 hover:bg-gray-700 cursor-pointer">
-        Sign Out of Netflix
-       </p>
-        </div>
+           {drop && 
+  <div className="absolute right-0 top-10 mt-2 w-48 bg-[#141414] text-white rounded-md shadow-lg py-2 z-50">
+    <p
+      className="px-4 py-2 hover:bg-gray-700 cursor-pointer"
+      onClick={logout}
+    >
+      Sign Out of Netflix
+    </p>
+  </div>
+}
 
-          }
-     
 
        </div>
       </div>
